@@ -1,0 +1,1 @@
+{ "name": "gcc-currency-pegs", "version": "1.0.0", "private": true, "description": "Offline Gulf currency converter using official USD pegs", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
