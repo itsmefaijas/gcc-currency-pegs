@@ -21,3 +21,28 @@ test('fee and decimals', () => {
   assert.equal(P.convert(100, 'USD', 'AED', {}, 1).value, 363.58);
   assert.equal(P.decimals('KWD'), 3);
 });
+
+test('reverse: how much to send so a target arrives', () => {
+  const r = P.reverse(1000, 'OMR', 'AED', {}, 0, 0);
+  assert.ok(P.convert(r.send, 'OMR', 'AED').value >= 1000);
+  assert.equal(r.decimals, 3);
+  const withFee = P.reverse(1000, 'OMR', 'AED', {}, 1, 1.5);
+  assert.ok(withFee.send > r.send + 1.5);
+  assert.throws(() => P.reverse(1, 'OMR', 'AED', {}, 100));
+});
+
+test('compare exchange house offers', () => {
+  const rows = P.compareOffers(100, [{ name: 'A', rate: 223, fee: 1 }, { name: 'B', rate: 222, fee: 0 }, { name: 'bad', rate: 0 }], 2);
+  assert.deepEqual(rows.map(r => r.name), ['B', 'A']);
+  assert.equal(rows[0].gets, 22200); assert.equal(rows[1].gets, 22077); assert.equal(rows[1].less, 123);
+});
+
+test('reckoner and typed sums', () => {
+  const t = P.reckoner('OMR', 'AED', {}, [1, 10]);
+  assert.deepEqual(t, [{ from: 1, to: 9.55 }, { from: 10, to: 95.51 }]);
+  assert.equal(P.evalAmount('250 + 120.5 - 10'), 360.5);
+  assert.equal(P.evalAmount('3*(10+5)/9'), 5);
+  assert.equal(P.evalAmount('1,250'), 1250);
+  assert.throws(() => P.evalAmount('alert(1)'));
+  assert.throws(() => P.evalAmount('2+'));
+});

@@ -17,7 +17,7 @@
 <main>
 <section class="card">
   <div class="row">
-    <label class="field">Amount<input id="amount" type="number" inputmode="decimal" value="100" min="0" step="any"></label>
+    <label class="field">Amount<input id="amount" inputmode="decimal" value="100" aria-describedby="amtHint"></label>
     <label class="field">From<select id="from"></select></label>
     <button id="swap" type="button" aria-label="Swap currencies">⇄</button>
     <label class="field">To<select id="to"></select></label>
@@ -26,6 +26,25 @@
   <p class="result" id="result" aria-live="polite"></p>
   <p class="note" id="rate"></p>
   <p class="error" id="err" hidden></p>
+  <p class="note" id="amtHint">You can type a sum, for example 250 + 120.</p>
+</section>
+<section class="card">
+  <h2>Ready reckoner</h2>
+  <table><thead><tr><th class="num" id="rkFrom"></th><th class="num" id="rkTo"></th></tr></thead><tbody id="rk"></tbody></table>
+  <div class="actions"><button type="button" id="printRk">Print this table</button></div>
+</section>
+<section class="card">
+  <h2>Sending money home</h2>
+  <p class="note">How much to pay at the counter so your family gets a set amount. Uses the From and To currencies above.</p>
+  <div class="row">
+    <label class="field">They should get<input id="target" type="number" step="any" min="0" value="20000"></label>
+    <label class="field">Fixed transfer fee (in From)<input id="fixed" type="number" step="any" min="0" value="1.5"></label>
+  </div>
+  <p class="result" id="sendOut"></p>
+  <h3>Compare exchange houses</h3>
+  <p class="note">Type the rate each one quotes today (To per 1 From) and its fee. The amount is the one at the top.</p>
+  <table><thead><tr><th>Name</th><th>Rate</th><th>Fee</th></tr></thead><tbody id="offers"></tbody></table>
+  <ol id="offerOut" class="ranked"></ol>
 </section>
 <section class="card">
   <h2>All currencies</h2>

@@ -11,6 +11,10 @@ An offline currency converter for the Gulf. Five Gulf currencies (and the Jordan
 - KWD, INR, PKR, PHP, EGP, EUR and GBP with today's rate that you type (saved on your device)
 - Exchange-fee box to estimate what a bank or exchange house will really pay
 - Correct decimals per currency (3 for OMR, BHD, KWD, JOD)
+- Type the amount as a **sum** (for example `250 + 120`)
+- **Ready reckoner** table for round amounts, printable for a shop counter
+- **Sending money home**: how much to pay so a set amount arrives, after the % fee and a fixed fee
+- **Compare exchange houses**: type each one's rate and fee and see which gives your family the most
 
 ## Peg rates (units per 1 USD)
 

@@ -96,3 +96,8 @@ footer a{color:var(--blue);font-weight:600}
 .result{font-size:1.8rem;font-weight:700;margin:.4rem 0}
 table{width:100%;border-collapse:collapse}td,th{padding:.35rem .4rem;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* v3 features */
+#offers input{padding:.45rem .6rem}
+.ranked li{margin:.25rem 0}.ranked li:first-child{font-weight:700;color:var(--ok)}
+@media print{body.print-rk main>section:not(:has(#rk)){display:none}body.print-rk footer,body.print-rk .actions{display:none}}
