@@ -12,9 +12,9 @@ test('peg cross rates', () => {
 });
 
 test('floating currencies need a rate', () => {
-  assert.throws(() => P.convert(1, 'OMR', 'INR'), /rate for INR/);
-  assert.equal(P.convert(1, 'OMR', 'INR', { INR: 86 }).value, 223.67);
-  assert.equal(P.convert(1000, 'INR', 'AED', { INR: 86 }).value, 42.70);
+  assert.throws(() => P.convert(1, 'OMR', 'EUR'), /rate for EUR/); assert.equal(P.FLOATING.INR, undefined); assert.equal(P.label('OMR'), 'RO'); assert.equal(P.label('AED'), 'AED');
+  assert.equal(P.convert(1, 'OMR', 'EUR', { EUR: 0.92 }).value, 2.39);
+  assert.equal(P.convert(1000, 'EUR', 'AED', { EUR: 0.92 }).value, 3991.85);
 });
 
 test('fee and decimals', () => {

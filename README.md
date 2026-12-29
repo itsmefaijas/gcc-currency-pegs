@@ -6,11 +6,11 @@ An offline currency converter for the Gulf. Five Gulf currencies (and the Jordan
 
 ## Features
 
-- AED, SAR, QAR, OMR, BHD, JOD and USD at their official pegs
+- AED, SAR, QAR, RO (Omani rial), BHD, JOD and USD at their official pegs
 - Converted amount to every currency at once
-- KWD, INR, PKR, PHP, EGP, EUR and GBP with today's rate that you type (saved on your device)
+- KWD, PHP, EGP, EUR and GBP with today's rate that you type (saved on your device)
 - Exchange-fee box to estimate what a bank or exchange house will really pay
-- Correct decimals per currency (3 for OMR, BHD, KWD, JOD)
+- Correct decimals per currency (3 for RO, BHD, KWD, JOD)
 - Type the amount as a **sum** (for example `250 + 120`)
 - **Ready reckoner** table for round amounts, printable for a shop counter
 - **Sending money home**: how much to pay so a set amount arrives, after the % fee and a fixed fee
@@ -23,7 +23,7 @@ An offline currency converter for the Gulf. Five Gulf currencies (and the Jordan
 | UAE dirham (AED) | 3.6725 |
 | Saudi riyal (SAR) | 3.75 |
 | Qatari riyal (QAR) | 3.64 |
-| Omani rial (OMR) | 0.3845 |
+| Omani rial (RO) | 0.3845 |
 | Bahraini dinar (BHD) | 0.376 |
 | Jordanian dinar (JOD) | 0.709 |
 
@@ -34,7 +34,7 @@ The Kuwaiti dinar follows an undisclosed basket, so it is treated as floating.
 ```js
 const Pegs = require('./pegs.js');
 Pegs.convert(1, 'OMR', 'AED');               // { value: 9.55, rate: 9.5514..., decimals: 2 }
-Pegs.convert(1, 'OMR', 'INR', { INR: 86 });  // needs a rate for floating currencies
+Pegs.convert(1, 'OMR', 'KWD', { KWD: 0.307 }); // needs a rate for floating currencies
 ```
 
 ## Run locally

@@ -15,13 +15,15 @@
     JOD: { perUsd: 0.709, decimals: 3, name: 'Jordanian Dinar' }
   };
   // not pegged to USD: the user types today's rate (units per 1 USD)
-  var FLOATING = { KWD: { decimals: 3, name: 'Kuwaiti Dinar (basket)' }, INR: { decimals: 2, name: 'Indian Rupee' }, PKR: { decimals: 2, name: 'Pakistani Rupee' }, PHP: { decimals: 2, name: 'Philippine Peso' }, EGP: { decimals: 2, name: 'Egyptian Pound' }, EUR: { decimals: 2, name: 'Euro' }, GBP: { decimals: 2, name: 'Pound Sterling' } };
+  var FLOATING = { KWD: { decimals: 3, name: 'Kuwaiti Dinar (basket)' }, PHP: { decimals: 2, name: 'Philippine Peso' }, EGP: { decimals: 2, name: 'Egyptian Pound' }, EUR: { decimals: 2, name: 'Euro' }, GBP: { decimals: 2, name: 'Pound Sterling' } };
   function rateOf(code, custom) {
     if (PEGGED[code]) return PEGGED[code].perUsd;
     var r = custom && Number(custom[code]);
     if (!(r > 0)) throw new Error('Enter today\'s rate for ' + code);
     return r;
   }
+  /** code shown to people: RO for the Omani rial */
+  function label(code) { return code === 'OMR' ? 'RO' : code; }
   function decimals(code) { return (PEGGED[code] || FLOATING[code] || { decimals: 2 }).decimals; }
   /** amount of `from` -> `to`, optional fee % taken by the exchange */
   function convert(amount, from, to, custom, feePct) {
@@ -76,5 +78,5 @@
     return out;
   }
 
-  return { PEGGED: PEGGED, FLOATING: FLOATING, convert: convert, rateOf: rateOf, decimals: decimals, reverse: reverse, compareOffers: compareOffers, reckoner: reckoner, evalAmount: evalAmount };
+  return { label: label, PEGGED: PEGGED, FLOATING: FLOATING, convert: convert, rateOf: rateOf, decimals: decimals, reverse: reverse, compareOffers: compareOffers, reckoner: reckoner, evalAmount: evalAmount };
 });
