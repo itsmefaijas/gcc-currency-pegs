@@ -47,4 +47,4 @@ Rates are official pegs, not the buy/sell rates a bank offers. Not financial adv
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
